@@ -33,7 +33,56 @@ let lines = ["Hi user,",
     "Will you help me?"]
 
 
+let levels = [
+    {
+        platforms: [
+            { x: 250, y: 200, w: 500, h: 20 },],
+        bird1: {
+            x: 500,
+            y: 255,
+        },
+        bird2: {
+            x: 540,
+            y: 155,
+        },
+        paper: { x: -400, y: 100 }
+    },
+    {
 
+        platforms: [
+            { x: 450, y: 300, w: 300, h: 20 },
+            { x: 150, y: 200, w: 300, h: 20 },],
+        bird1: {
+            x: 500,
+            y: 255,
+        },
+        bird2: {
+            x: 50,
+            y: 155,
+        },
+        paper: { x: 400, y: 100 }
+    },
+    {
+
+        platforms: [
+            { x: 150, y: 300, w: 500, h: 20 },
+            { x: 450, y: 200, w: 20, h: 200 },],
+        bird1: {
+            x: 500,
+            y: 255,
+        },
+        bird2: {
+            x: 50,
+            y: 155,
+        },
+        paper: { x: 400, y: 100 }
+    },
+
+
+
+
+]
+let currentLevel = 0;
 
 let stone = {
     x: -100,
@@ -95,14 +144,13 @@ let paper = {
     size: 100,
     hit: false,
 };
-let platforms = [
-    { x: 450, y: 300, w: 300, h: 20 },
-    { x: 150, y: 200, w: 300, h: 20 },
+let wallplatforms = [
     { x: -10, y: -200, w: 40, h: 1200 },
     { x: 610, y: -200, w: 40, h: 1200 }
 ];
+let platforms = [];
 let lineNumber = 0;
-let gamestate = "menu";
+let gamestate = "play";
 let brightness = 255;
 
 async function setup() {
@@ -115,6 +163,7 @@ async function setup() {
     birds.bird1.img = await loadImage("assets/bird1.png");
     birds.bird2.img = await loadImage("assets/bird2.png");
     paper.img = await loadImage("assets/paper.png");
+    loadLevel(currentLevel);
 }
 
 function draw() {
@@ -175,6 +224,16 @@ function drawGame() {
     drawStone();
     WRITE();
 }
+function loadLevel(level) {
+    platforms = levels[level].platforms.concat(wallplatforms);
+    birds.bird1.x = levels[level].bird1.x;
+    birds.bird1.y = levels[level].bird1.y;
+    birds.bird2.x = levels[level].bird2.x;
+    birds.bird2.y = levels[level].bird2.y;
+    paper.x = levels[level].paper.x;
+    paper.y = levels[level].paper.y;
+    reset();
+}
 function playGame() {
     imageMode(CENTER);
     for (let i = 0; i < platforms.length; i++) {
@@ -186,11 +245,12 @@ function playGame() {
     rotate(IGstone.angle);
     image(img1, 0, 0, IGstone.size, IGstone.size);
     pop();
+
     if (birds.bird1.hit === false) {
-        image(birds.bird1.img, birds.bird1.x, birds.bird1.y, birds.bird1.size, birds.bird1.size);
+        image(birds.bird1.img, birds.bird1.x, birds.bird1.y, 70, 70);
     }
     if (birds.bird2.hit === false) {
-        image(birds.bird2.img, birds.bird2.x, birds.bird2.y, birds.bird2.size, birds.bird2.size);
+        image(birds.bird2.img, birds.bird2.x, birds.bird2.y, 70, 70);
     }
     moveIGstone();
     drawPaper();
@@ -286,16 +346,24 @@ function WRITE() {
         }
 
     }
+
     if (stone.state === "standing") {
         drawButton(300, 300, 500, 100, "");
         stone.standTimer = stone.standTimer - 1;
         if (stone.standTimer <= 0) {
-            if (lineNumber == 9 || lineNumber == 7) { stone.talkTimer = 200; }
+            if (lineNumber == 9 || lineNumber == 7) {
+                stone.talkTimer = 200;
+
+            }
             else if (lineNumber == lines.length - 1) { stone.talkTimer = 300; }
             else { stone.talkTimer = 130; }
             stone.talkTimer = stone.talkTimer - 1;
             stone.state = "talking";
         }
+    }
+    if (lineNumber == 7) {
+        image(birds.bird1.img, 560, 390, 200, 200);
+        image(birds.bird2.img, 10, 350, 200, 200);
     }
     if (stone.state === "asking") {
         drawButton(200, 300, 100, 100, "Yes", 20);
@@ -384,6 +452,12 @@ function mousePressed() {
             stone.standTimer = 0;
         }
     }
+    else if (gamestate === "lose") {
+        if (mouseX > 200 && mouseX < 400 && mouseY > 175 && mouseY < 225) {
+            gamestate = "play";
+            loadLevel(currentLevel);
+        }
+    }
 }
 
 function mouseReleased() {
@@ -409,9 +483,17 @@ function reset() {
 
     birds.bird1.hit = false
     birds.bird2.hit = false
+    paper.hit = false
 }
 function wingame() {
     if (birds.bird1.hit === true && birds.bird2.hit === true && IGstone.y > height + 90) {
-        gamestate = "done";
+        if (currentLevel < levels.length - 1) {
+            currentLevel++;
+            loadLevel(currentLevel);
+        }
+        else {
+            gamestate = "done";
+        }
+
     }
 }
