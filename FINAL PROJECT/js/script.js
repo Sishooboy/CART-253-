@@ -277,9 +277,9 @@ function WRITE() {
         drawButton(300, 300, 500, 100, lines[lineNumber], 20);
         stone.talkTimer = stone.talkTimer - 1;
         if (stone.talkTimer <= 0 && lineNumber == lines.length - 1) {
-            gamestate = "play";
+            stone.state = "asking";
         }
-        if (stone.talkTimer <= 0) {
+        else if (stone.talkTimer <= 0) {
             lineNumber++;
             stone.standTimer = 60;
             stone.state = "standing";
@@ -290,12 +290,16 @@ function WRITE() {
         drawButton(300, 300, 500, 100, "");
         stone.standTimer = stone.standTimer - 1;
         if (stone.standTimer <= 0) {
-            if (lineNumber == 9) { stone.talkTimer = 200; }
+            if (lineNumber == 9 || lineNumber == 7) { stone.talkTimer = 200; }
             else if (lineNumber == lines.length - 1) { stone.talkTimer = 300; }
             else { stone.talkTimer = 130; }
             stone.talkTimer = stone.talkTimer - 1;
             stone.state = "talking";
         }
+    }
+    if (stone.state === "asking") {
+        drawButton(200, 300, 100, 100, "Yes", 20);
+        drawButton(400, 300, 100, 100, "Yes Master", 20);
     }
 }
 function drawStone() {
@@ -362,6 +366,19 @@ function mousePressed() {
             IGstone.tempx = mouseX;
             IGstone.tempy = mouseY;
             IGstone.state = "aiming";
+        }
+    }
+    else if (gamestate === "game") {
+        if (stone.state === "asking") {
+            if (mouseX > 150 && mouseX < 250 && mouseY > 250 && mouseY < 350) {
+                gamestate = "play";
+            }
+            else if (mouseX > 350 && mouseX < 450 && mouseY > 250 && mouseY < 350) {
+                gamestate = "play";
+            }
+        }
+        else if (stone.state === "talking") {
+            stone.talkTimer = 0;
         }
     }
 }
