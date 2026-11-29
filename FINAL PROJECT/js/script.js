@@ -63,6 +63,8 @@ let IGstone = {
     tempx: 0,
     tempy: 0,
     angle: 0,
+    orbit: 0,
+    spin: 0
 };
 
 
@@ -85,6 +87,8 @@ let birds = {
     }
 }
 let paper = {
+    float: 100,
+    floatspeed: 0.2,
     img: undefined,
     x: 400,
     y: 100,
@@ -98,7 +102,7 @@ let platforms = [
     { x: 610, y: -200, w: 40, h: 1200 }
 ];
 let lineNumber = 0;
-let gamestate = "play";
+let gamestate = "menu";
 let brightness = 255;
 
 async function setup() {
@@ -137,14 +141,29 @@ function draw() {
 
 }
 function drawWin() {
+    push()
+    translate(300, 200);
+    rotate(IGstone.orbit);
+    translate(150, 0);
+    rotate(IGstone.spin);
+    IGstone.orbit = IGstone.orbit + 0.02;
+    IGstone.spin = IGstone.spin + 0.05;
+    image(IGstone.ballImg, 0, 0, 100, 100);
+
+    pop()
     drawButton(300, 200, 200, 50, "YOU WIN");
 }
 function drawMenu() {
     drawButton(300, 200, 200, 50, "Start Game");
 }
 function drawLose() {
+
+    paper.float = paper.float + paper.floatspeed;
+    if (paper.float > 110 || paper.float < 90) {
+        paper.floatspeed = paper.floatspeed * -1;
+    }
     drawButton(300, 200, 200, 50, "YOU LOSE", 24, 255, 0, 0);
-    image(paper.img, 300, 100, 100, 100);
+    image(paper.img, 300, paper.float, 100, 100);
     image(birds.bird1.img, 560, 390, 200, 200);
     image(birds.bird2.img, 20, 330, 200, 200);
 }
