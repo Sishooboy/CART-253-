@@ -68,23 +68,27 @@ let IGstone = {
 let birds = {
     bird1: {
         img: undefined,
-        x: 330,
-        y: 345,
+        x: 500,
+        y: 250,
         size: 70,
         hit: false
     },
     bird2: {
         img: undefined,
-        x: 430,
-        y: 345,
+        x: 50,
+        y: 150,
         size: 70,
         hit: false
     }
 }
+let paper = {
+    img: undefined
+};
 let platforms = [
-    { x: 300, y: 390, w: 600, h: 20 },
-    { x: -10, y: -200, w: 20, h: 1200 },
-    { x: 610, y: -200, w: 20, h: 1200 }
+    { x: 450, y: 300, w: 300, h: 20 },
+    { x: 150, y: 200, w: 300, h: 20 },
+    { x: -10, y: -200, w: 40, h: 1200 },
+    { x: 610, y: -200, w: 40, h: 1200 }
 ];
 let lineNumber = 0;
 let gamestate = "play";
@@ -99,6 +103,7 @@ async function setup() {
     IGstone.ballImg = await loadImage("assets/stoneball.png");
     birds.bird1.img = await loadImage("assets/bird1.png");
     birds.bird2.img = await loadImage("assets/bird2.png");
+    paper.img = await loadImage("assets/paper.png");
 }
 
 function draw() {
