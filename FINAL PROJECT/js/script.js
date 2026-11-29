@@ -65,6 +65,9 @@ let IGstone = {
     angle: 0,
 };
 
+
+
+
 let birds = {
     bird1: {
         img: undefined,
@@ -82,7 +85,11 @@ let birds = {
     }
 }
 let paper = {
-    img: undefined
+    img: undefined,
+    x: 400,
+    y: 100,
+    size: 100,
+    hit: false,
 };
 let platforms = [
     { x: 450, y: 300, w: 300, h: 20 },
@@ -120,6 +127,9 @@ function draw() {
     if (gamestate === "game") {
         drawGame();
     }
+    if (gamestate === "lose") {
+        drawLose();
+    }
 
     if (random() < 0.05) { brightness = random(60, 150); }
     else { brightness = 255; }
@@ -131,6 +141,10 @@ function drawWin() {
 }
 function drawMenu() {
     drawButton(300, 200, 200, 50, "Start Game");
+}
+function drawLose() {
+    drawButton(300, 200, 200, 50, "YOU LOSE");
+    image(paper.img, 300, 50, 100, 100);
 }
 function drawGame() {
     background(20, 10, 120);
@@ -158,6 +172,8 @@ function playGame() {
         image(birds.bird2.img, birds.bird2.x, birds.bird2.y, birds.bird2.size, birds.bird2.size);
     }
     moveIGstone();
+    drawPaper();
+    loseGame();
     wingame();
 
 }
@@ -179,6 +195,7 @@ function moveIGstone() {
     }
     checkCollision(birds.bird1, IGstone);
     checkCollision(birds.bird2, IGstone);
+    checkCollision(paper, IGstone);
 }
 
 function moveX() {
@@ -209,6 +226,11 @@ function touchingAny() {
     }
     return false;
 }
+function drawPaper() {
+    if (paper.hit === false) {
+        image(paper.img, paper.x, paper.y, paper.size, paper.size);
+    }
+}
 
 function updateStone() {
     if (stone.state === "walking") {
@@ -219,6 +241,14 @@ function updateStone() {
         }
     }
 
+}
+function loseGame() {
+    if (IGstone.y > height + 100) {
+        gamestate = "lose";
+    }
+    if (paper.hit === true) {
+        gamestate = "lose";
+    }
 }
 function WRITE() {
 
