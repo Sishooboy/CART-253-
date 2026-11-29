@@ -72,14 +72,14 @@ let birds = {
     bird1: {
         img: undefined,
         x: 500,
-        y: 250,
+        y: 255,
         size: 70,
         hit: false
     },
     bird2: {
         img: undefined,
         x: 50,
-        y: 150,
+        y: 155,
         size: 70,
         hit: false
     }
@@ -143,8 +143,10 @@ function drawMenu() {
     drawButton(300, 200, 200, 50, "Start Game");
 }
 function drawLose() {
-    drawButton(300, 200, 200, 50, "YOU LOSE");
-    image(paper.img, 300, 50, 100, 100);
+    drawButton(300, 200, 200, 50, "YOU LOSE", 24, 255, 0, 0);
+    image(paper.img, 300, 100, 100, 100);
+    image(birds.bird1.img, 560, 390, 200, 200);
+    image(birds.bird2.img, 20, 330, 200, 200);
 }
 function drawGame() {
     background(20, 10, 120);
@@ -288,23 +290,23 @@ function drawStone() {
     image(img, stone.x, stone.y, stone.size, stone.size);
 }
 
-function drawButton(x, y, w, h, label, s = 24) {
+function drawButton(x, y, w, h, label, s = 24, r = 0, g = 200, b = 255) {
     rectMode(CENTER);
     noFill();
-    stroke(0, 200, 255, brightness * 0.15);
+    stroke(r, g, b, brightness * 0.15);
     strokeWeight(16);
     rect(x, y, w, h, 5);
-    stroke(0, 200, 255, brightness * 0.3);
+    stroke(r, g, b, brightness * 0.3);
     strokeWeight(9);
     rect(x, y, w, h, 5);
-    stroke(0, 200, 255, brightness);
+    stroke(r, g, b, brightness);
     strokeWeight(3);
     rect(x, y, w, h, 5);
     noStroke();
-    fill(0, 200, 255, brightness);
+    fill(r, g, b, brightness);
     textAlign(CENTER, CENTER);
     textSize(s);
-    text(label, x, y, w - 30, h - 10);
+    text(label, x, y, w - 30, h - 10, r, g, b);
 }
 
 function drawPlatform(p) {
@@ -370,7 +372,7 @@ function reset() {
     birds.bird2.hit = false
 }
 function wingame() {
-    if (birds.bird1.hit === true && birds.bird2.hit === true) {
+    if (birds.bird1.hit === true && birds.bird2.hit === true && IGstone.y > height + 90) {
         gamestate = "done";
     }
 }
