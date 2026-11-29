@@ -380,6 +380,9 @@ function mousePressed() {
         else if (stone.state === "talking") {
             stone.talkTimer = 0;
         }
+        else if (stone.state === "standing") {
+            stone.standTimer = 0;
+        }
     }
 }
 

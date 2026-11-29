@@ -63,3 +63,11 @@ I drew the stone, the birds and all the animations myself, so the stone walks in
 The physics was the hardest part and I stayed up the whole night on it. I searched for ways to solve it until I understood it: every frame gravity adds a little to the vertical speed and then the speed moves the stone, so you get an arc, and the throw comes from where you press and where you let go. I forgot to commit during that night so that commit is huge, then I added a reset so the stone comes back when it leaves the screen. It is not finished yet, the birds can't be hit and there is only one level, but the throwing already feels good. Next I want to make the hit check, then more levels and the funny obstacles like the paper that wraps you up.
 
 ![Two Birds One Stone](images/finalproject.png)
+
+## final project part 2
+
+This week it started to feel like a game. The stone now bounces on platforms, which are objects in an array, so adding one is just one new line. I was stuck on the bouncing, so I searched for ways to solve it and used AI to learn it, and it also wrote part of that code after we went through the idea. I learned that separating the movement into X and Y tells you if you hit the side or the top, and I learned constrain(). I also added a ratio so the throw keeps its angle, and made the stone rotate, which was easier than expected.
+
+I added the paper, an angry new character that makes you lose if you hit him, and made a lose screen where he floats up and down. For the win screen I wanted the stone to circle the button while spinning. I didn't really understand rotate() and translate(), so I used AI to learn them. Finally, the monologue now ends with two buttons, "Yes" and "Yes Master", and you can click to skip through it because I HATED waiting. Next is a restart and more levels.
+
+![Stone, birds and paper](images/finalproject2.png)
