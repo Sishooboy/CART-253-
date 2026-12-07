@@ -149,8 +149,9 @@ let wallplatforms = [
     { x: 610, y: -200, w: 40, h: 1200 }
 ];
 let platforms = [];
+let backgroundImg;
 let lineNumber = 0;
-let gamestate = "play";
+let gamestate = "menu";
 let brightness = 255;
 
 async function setup() {
@@ -163,11 +164,16 @@ async function setup() {
     birds.bird1.img = await loadImage("assets/bird1.png");
     birds.bird2.img = await loadImage("assets/bird2.png");
     paper.img = await loadImage("assets/paper.png");
+    backgroundImg = await loadImage("assets/background.png");
     loadLevel(currentLevel);
 }
 
 function draw() {
-    background(20, 10, 120);
+    imageMode(CORNER);
+    tint(70);
+    image(backgroundImg, 0, 0, width, height);
+    noTint();
+    imageMode(CENTER);
     if (gamestate === "done") {
         drawWin();
     }
@@ -217,7 +223,6 @@ function drawLose() {
     image(birds.bird2.img, 20, 330, 200, 200);
 }
 function drawGame() {
-    background(20, 10, 120);
     imageMode(CENTER);
 
     updateStone();
