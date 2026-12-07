@@ -71,3 +71,10 @@ This week it started to feel like a game. The stone now bounces on platforms, wh
 I added the paper, an angry new character that makes you lose if you hit him, and made a lose screen where he floats up and down. For the win screen I wanted the stone to circle the button while spinning. I didn't really understand rotate() and translate(), so I used AI to learn them. Finally, the monologue now ends with two buttons, "Yes" and "Yes Master", and you can click to skip through it because I HATED waiting. Next is a restart and more levels.
 
 ![Stone, birds and paper](images/finalproject2.png)
+
+## final project part 3
+
+This week was all about levels, and I went through so much debugging. I put each level in an array with its platforms, birds and paper, and one function loads whichever level you're on, so the rules stay the same and only the positions change. The annoying part was that the platforms from one level kept showing up in the next one. It took a while, and the fix was keeping the two side walls in their own array and rebuilding the platforms every time. I also made it so that when you lose you repeat the same level instead of going all the way back, because that would be evil.
+
+Then I painted a background and dimmed it a lot with tint() so you can still see everything. I think the game can be considered done now. There is also a presentation about it now, with the video that inspired it. If I come back to it I would add a way to play again after you win and a line to help you aim.
+![Level 3](images/finalproject3.png)
