@@ -207,6 +207,7 @@ function drawWin() {
 
     pop()
     drawButton(300, 200, 200, 50, "YOU WIN");
+    drawButton(300, 270, 200, 50, "Play Again");
 }
 function drawMenu() {
     drawButton(300, 200, 200, 50, "Start Game");
@@ -460,6 +461,13 @@ function mousePressed() {
     else if (gamestate === "lose") {
         if (mouseX > 200 && mouseX < 400 && mouseY > 175 && mouseY < 225) {
             gamestate = "play";
+            loadLevel(currentLevel);
+        }
+    }
+    else if (gamestate === "done") {
+        if (mouseX > 200 && mouseX < 400 && mouseY > 275 && mouseY < 325) {
+            gamestate = "play";
+            currentLevel = 0;
             loadLevel(currentLevel);
         }
     }
